@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: smm-bot
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install -g pnpm && pnpm install --frozen-lockfile && pnpm run typecheck:libs && pnpm --filter @workspace/api-server run build
+    startCommand: pnpm --filter @workspace/api-server run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SMM_API_URL
+        value: https://smmmain.com/api/v2
+      - key: SMM_API_KEY
+        sync: false
+      - key: PORT
+        value: "10000"
